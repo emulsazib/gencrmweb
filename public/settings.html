@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - genCRM</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-white">
+
+    <div id="app">
+        <!-- Content injected by Layout -->
+
+        <h1 class="text-2xl font-bold text-gray-800 dark:text-white mb-6">Settings</h1>
+
+        <div
+            class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+            <div class="flex border-b border-gray-200 dark:border-gray-700">
+                <button
+                    class="px-6 py-4 text-sm font-medium text-primary-600 border-b-2 border-primary-600 focus:outline-none">General</button>
+                <button
+                    class="px-6 py-4 text-sm font-medium text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 focus:outline-none">Schema
+                    Customization</button>
+                <button
+                    class="px-6 py-4 text-sm font-medium text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 focus:outline-none">Integrations</button>
+            </div>
+
+            <div class="p-6">
+                <!-- General Settings -->
+                <div class="space-y-6 max-w-lg">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Company Name</label>
+                        <input type="text" value="My Company"
+                            class="mt-1 block w-full border border-gray-300 dark:border-gray-600 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm dark:bg-gray-700 dark:text-white">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Timezone</label>
+                        <select
+                            class="mt-1 block w-full border border-gray-300 dark:border-gray-600 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm dark:bg-gray-700 dark:text-white">
+                            <option>UTC</option>
+                            <option>EST</option>
+                            <option>PST</option>
+                        </select>
+                    </div>
+                    <div>
+                        <button
+                            class="bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-lg shadow-sm transition-colors">Save
+                            Changes</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="../js/utils/layout.js"></script>
+    <script type="module">
+        import Layout from '../js/utils/layout.js';
+        document.addEventListener('DOMContentLoaded', () => {
+            Layout.init();
+        });
+    </script>
+</body>
+
+</html>

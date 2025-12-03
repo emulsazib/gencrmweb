@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversations - genCRM</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-white overflow-hidden">
+
+    <div id="app" class="h-screen flex flex-col">
+        <!-- Content injected by Layout -->
+
+        <div class="flex-1 flex overflow-hidden h-full" style="height: calc(100vh - 64px);">
+            <!-- Adjust for navbar height -->
+
+            <!-- Conversation List (Sidebar) -->
+            <div class="w-80 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 flex flex-col">
+                <div class="p-4 border-b border-gray-200 dark:border-gray-700">
+                    <h2 class="text-lg font-bold text-gray-800 dark:text-white mb-2">Messages</h2>
+                    <div class="relative">
+                        <input type="text" placeholder="Search..."
+                            class="w-full pl-8 pr-3 py-2 bg-gray-100 dark:bg-gray-700 border-transparent rounded-lg text-sm focus:ring-primary-500 focus:bg-white dark:focus:bg-gray-600 transition-colors">
+                        <i class="fas fa-search absolute left-3 top-2.5 text-gray-400 text-xs"></i>
+                    </div>
+                </div>
+                <div class="flex-1 overflow-y-auto" id="conversation-list">
+                    <!-- List items injected here -->
+                    <div class="p-4 text-center text-gray-500 text-sm">Loading conversations...</div>
+                </div>
+            </div>
+
+            <!-- Chat Area -->
+            <div class="flex-1 flex flex-col bg-gray-50 dark:bg-gray-900">
+
+                <!-- Chat Header -->
+                <div id="chat-header"
+                    class="h-16 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between px-6 hidden">
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 rounded-full bg-primary-100 dark:bg-primary-900 flex items-center justify-center text-primary-600 dark:text-primary-300 font-bold mr-3"
+                            id="chat-avatar">
+                            U
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-gray-800 dark:text-white" id="chat-name">User Name</h3>
+                            <span class="text-xs text-green-500 flex items-center">
+                                <span class="w-2 h-2 bg-green-500 rounded-full mr-1"></span> Online
+                            </span>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <button class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
+                            <i class="fas fa-phone"></i>
+                        </button>
+                        <button class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
+                            <i class="fas fa-video"></i>
+                        </button>
+                        <button class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Empty State -->
+                <div id="chat-empty" class="flex-1 flex flex-col items-center justify-center text-gray-400">
+                    <i class="fas fa-comments text-6xl mb-4 opacity-20"></i>
+                    <p>Select a conversation to start messaging</p>
+                </div>
+
+                <!-- Messages -->
+                <div id="chat-messages" class="flex-1 overflow-y-auto p-6 space-y-4 hidden">
+                    <!-- Messages injected here -->
+                </div>
+
+                <!-- Input Area -->
+                <div id="chat-input-area"
+                    class="p-4 bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 hidden">
+                    <form id="message-form" class="flex items-center space-x-3">
+                        <button type="button" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
+                            <i class="fas fa-paperclip"></i>
+                        </button>
+                        <input type="text" id="message-input" placeholder="Type a message..."
+                            class="flex-1 bg-gray-100 dark:bg-gray-700 border-transparent rounded-full px-4 py-2 focus:ring-primary-500 focus:bg-white dark:focus:bg-gray-600 transition-colors">
+                        <button type="submit"
+                            class="bg-primary-600 hover:bg-primary-700 text-white w-10 h-10 rounded-full flex items-center justify-center shadow-sm transition-colors">
+                            <i class="fas fa-paper-plane text-sm"></i>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="../js/pages/conversations.js"></script>
+</body>
+
+</html>
