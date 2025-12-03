@@ -1,9 +1,11 @@
 /**
  * UI Utility
- * Handles global UI elements like Toasts, Loaders, and Modals.
+ * Handles Toasts, Loaders, and Theme switching.
  */
+import Storage from './storage.js';
 
 const UI = {
+    // Toast Notification
     showToast(message, type = 'info') {
         // Create toast container if it doesn't exist
         let container = document.getElementById('toast-container');
@@ -17,17 +19,24 @@ const UI = {
         // Create toast element
         const toast = document.createElement('div');
 
-        // Tailwind classes for different types
-        const typeClasses = {
-            success: 'bg-green-500 text-white',
-            error: 'bg-red-500 text-white',
-            warning: 'bg-yellow-500 text-white',
-            info: 'bg-blue-500 text-white'
+        // Colors based on type
+        const colors = {
+            success: 'bg-green-500',
+            error: 'bg-red-500',
+            info: 'bg-blue-500',
+            warning: 'bg-yellow-500'
         };
 
-        toast.className = `${typeClasses[type] || typeClasses.info} px-6 py-3 rounded shadow-lg transform transition-all duration-300 translate-x-full opacity-0 flex items-center gap-2 min-w-[300px]`;
+        const colorClass = colors[type] || colors.info;
+
+        toast.className = `${colorClass} text-white px-6 py-3 rounded-lg shadow-lg transform transition-all duration-300 translate-x-full opacity-0 flex items-center`;
         toast.innerHTML = `
-            <span class="font-medium">${message}</span>
+            <span class="mr-2">
+                ${type === 'success' ? '<i class="fas fa-check-circle"></i>' :
+                type === 'error' ? '<i class="fas fa-exclamation-circle"></i>' :
+                    '<i class="fas fa-info-circle"></i>'}
+            </span>
+            <span>${message}</span>
         `;
 
         container.appendChild(toast);
@@ -41,46 +50,48 @@ const UI = {
         setTimeout(() => {
             toast.classList.add('translate-x-full', 'opacity-0');
             setTimeout(() => {
-                toast.remove();
+                container.removeChild(toast);
+                if (container.childNodes.length === 0) {
+                    container.remove();
+                }
             }, 300);
         }, 3000);
     },
 
-    showLoading(show = true) {
-        let loader = document.getElementById('global-loader');
-        if (!loader) {
-            loader = document.createElement('div');
-            loader.id = 'global-loader';
-            loader.className = 'fixed inset-0 bg-black bg-opacity-30 z-[60] flex items-center justify-center hidden';
-            loader.innerHTML = `
-                <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary-500"></div>
-            `;
-            document.body.appendChild(loader);
-        }
+    // Loading Spinner
+    showLoading(element) {
+        if (!element) return;
+        element.dataset.originalContent = element.innerHTML;
+        element.disabled = true;
+        element.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Loading...`;
+    },
 
-        if (show) {
-            loader.classList.remove('hidden');
+    hideLoading(element) {
+        if (!element) return;
+        if (element.dataset.originalContent) {
+            element.innerHTML = element.dataset.originalContent;
+        }
+        element.disabled = false;
+    },
+
+    // Theme Management
+    initTheme() {
+        const theme = Storage.getTheme();
+        if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
         } else {
-            loader.classList.add('hidden');
+            document.documentElement.classList.remove('dark');
         }
     },
 
-    // Helper to format dates
-    formatDate(dateString) {
-        if (!dateString) return '-';
-        return new Date(dateString).toLocaleDateString('en-US', {
-            year: 'numeric',
-            month: 'short',
-            day: 'numeric'
-        });
-    },
-
-    // Helper to format currency
-    formatCurrency(amount) {
-        return new Intl.NumberFormat('en-US', {
-            style: 'currency',
-            currency: 'USD'
-        }).format(amount || 0);
+    toggleTheme() {
+        if (document.documentElement.classList.contains('dark')) {
+            document.documentElement.classList.remove('dark');
+            Storage.setTheme('light');
+        } else {
+            document.documentElement.classList.add('dark');
+            Storage.setTheme('dark');
+        }
     }
 };
 

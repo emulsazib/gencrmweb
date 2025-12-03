@@ -1,80 +1,88 @@
 /**
  * HTTP Utility
- * Wrapper around fetch API with interceptors for Auth and Error handling.
+ * Wrapper around fetch for consistent API calls.
  */
-
+import CONFIG from '../config.js';
 import Storage from './storage.js';
+import UI from './ui.js';
 
-// Base URL - change this if your backend is running on a different port
-const API_BASE_URL = 'http://localhost:3000/api';
-
-class Http {
-    static async request(endpoint, method = 'GET', body = null, customHeaders = {}) {
-        const token = Storage.getToken();
+const Http = {
+    async request(endpoint, options = {}) {
+        const url = `${CONFIG.API_BASE_URL}${endpoint}`;
 
         const headers = {
             'Content-Type': 'application/json',
-            'Accept': 'application/json',
-            ...customHeaders
+            ...options.headers
         };
 
+        // Add Auth Token if available
+        const token = Storage.getToken();
         if (token) {
             headers['Authorization'] = `Bearer ${token}`;
         }
 
         const config = {
-            method,
-            headers,
+            ...options,
+            headers
         };
 
-        if (body) {
-            config.body = JSON.stringify(body);
-        }
-
         try {
-            const response = await fetch(`${API_BASE_URL}${endpoint}`, config);
+            const response = await fetch(url, config);
 
-            // Handle 401 Unauthorized - Redirect to login
+            // Handle 401 Unauthorized
             if (response.status === 401) {
                 Storage.clearAuth();
-                if (!window.location.pathname.includes('login.html')) {
-                    window.location.href = '/login.html';
-                }
-                throw new Error('Session expired. Please login again.');
+                window.location.href = '/public/login.html';
+                return Promise.reject('Unauthorized');
             }
 
             const data = await response.json();
 
             if (!response.ok) {
-                throw new Error(data.message || data.error || 'API Request Failed');
+                const errorMessage = data.message || data.error || 'Something went wrong';
+                UI.showToast(errorMessage, 'error');
+                return Promise.reject(errorMessage);
             }
 
             return data;
         } catch (error) {
             console.error('API Error:', error);
-            throw error;
+            // Only show toast if it's not a manual redirect or handled error
+            if (error !== 'Unauthorized') {
+                UI.showToast(error.message || 'Network Error', 'error');
+            }
+            return Promise.reject(error);
         }
-    }
+    },
 
-    static get(endpoint) {
-        return this.request(endpoint, 'GET');
-    }
+    get(endpoint) {
+        return this.request(endpoint, { method: 'GET' });
+    },
 
-    static post(endpoint, body) {
-        return this.request(endpoint, 'POST', body);
-    }
+    post(endpoint, body) {
+        return this.request(endpoint, {
+            method: 'POST',
+            body: JSON.stringify(body)
+        });
+    },
 
-    static put(endpoint, body) {
-        return this.request(endpoint, 'PUT', body);
-    }
+    put(endpoint, body) {
+        return this.request(endpoint, {
+            method: 'PUT',
+            body: JSON.stringify(body)
+        });
+    },
 
-    static delete(endpoint) {
-        return this.request(endpoint, 'DELETE');
-    }
+    delete(endpoint) {
+        return this.request(endpoint, { method: 'DELETE' });
+    },
 
-    static patch(endpoint, body) {
-        return this.request(endpoint, 'PATCH', body);
+    patch(endpoint, body) {
+        return this.request(endpoint, {
+            method: 'PATCH',
+            body: JSON.stringify(body)
+        });
     }
-}
+};
 
 export default Http;

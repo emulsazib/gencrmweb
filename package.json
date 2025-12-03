@@ -1,0 +1,12 @@
+{
+    "name": "gencrm-web",
+    "version": "1.0.0",
+    "description": "genCRM Web Application",
+    "scripts": {
+        "start": "npx http-server . -c-1"
+    },
+    "dependencies": {},
+    "devDependencies": {
+        "http-server": "^14.1.1"
+    }
+}

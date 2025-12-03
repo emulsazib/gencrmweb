@@ -8,7 +8,6 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../css/style.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -29,115 +28,139 @@
     </script>
 </head>
 
-<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-white">
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-white transition-colors duration-300">
 
-    <div id="app">
-        <!-- Dashboard Content to be wrapped by Layout -->
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-            <!-- Stat Card 1 -->
-            <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
-                <div class="flex items-center justify-between mb-4">
-                    <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">Total Customers</h3>
-                    <div class="p-2 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
-                        <i class="fas fa-users text-blue-600 dark:text-blue-400"></i>
-                    </div>
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar -->
+        <aside
+            class="w-64 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 hidden md:flex flex-col">
+            <div class="p-4 border-b border-gray-200 dark:border-gray-700 flex items-center gap-3">
+                <div class="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center text-white font-bold">
+                    G
                 </div>
-                <div class="flex items-baseline">
-                    <h2 class="text-2xl font-bold text-gray-800 dark:text-white" id="stat-customers">-</h2>
-                    <span class="ml-2 text-sm text-green-500 font-medium">+12%</span>
-                </div>
+                <span class="text-xl font-bold text-gray-800 dark:text-white">genCRM</span>
             </div>
 
-            <!-- Stat Card 2 -->
-            <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
-                <div class="flex items-center justify-between mb-4">
-                    <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">Active Deals</h3>
-                    <div class="p-2 bg-purple-50 dark:bg-purple-900/20 rounded-lg">
-                        <i class="fas fa-handshake text-purple-600 dark:text-purple-400"></i>
-                    </div>
-                </div>
-                <div class="flex items-baseline">
-                    <h2 class="text-2xl font-bold text-gray-800 dark:text-white" id="stat-deals">-</h2>
-                    <span class="ml-2 text-sm text-green-500 font-medium">+5%</span>
-                </div>
-            </div>
+            <nav class="flex-1 overflow-y-auto p-4 space-y-1">
+                <a href="dashboard.html"
+                    class="flex items-center px-4 py-2.5 bg-primary-50 dark:bg-gray-700 text-primary-600 dark:text-white rounded-lg group">
+                    <i class="fas fa-home w-5 h-5 mr-3"></i>
+                    <span class="font-medium">Dashboard</span>
+                </a>
+                <a href="customers.html"
+                    class="flex items-center px-4 py-2.5 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white rounded-lg group transition-colors">
+                    <i class="fas fa-users w-5 h-5 mr-3"></i>
+                    <span class="font-medium">Customers</span>
+                </a>
+                <a href="deals.html"
+                    class="flex items-center px-4 py-2.5 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white rounded-lg group transition-colors">
+                    <i class="fas fa-handshake w-5 h-5 mr-3"></i>
+                    <span class="font-medium">Deals</span>
+                </a>
+                <a href="tasks.html"
+                    class="flex items-center px-4 py-2.5 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white rounded-lg group transition-colors">
+                    <i class="fas fa-tasks w-5 h-5 mr-3"></i>
+                    <span class="font-medium">Tasks</span>
+                </a>
+                <!-- Add more links here -->
+            </nav>
 
-            <!-- Stat Card 3 -->
-            <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
-                <div class="flex items-center justify-between mb-4">
-                    <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">Pending Tasks</h3>
-                    <div class="p-2 bg-orange-50 dark:bg-orange-900/20 rounded-lg">
-                        <i class="fas fa-tasks text-orange-600 dark:text-orange-400"></i>
-                    </div>
-                </div>
-                <div class="flex items-baseline">
-                    <h2 class="text-2xl font-bold text-gray-800 dark:text-white" id="stat-tasks">-</h2>
-                    <span class="ml-2 text-sm text-red-500 font-medium">-2%</span>
-                </div>
+            <div class="p-4 border-t border-gray-200 dark:border-gray-700">
+                <button id="logout-btn"
+                    class="flex items-center w-full px-4 py-2.5 text-sm font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-gray-700 rounded-lg transition-colors">
+                    <i class="fas fa-sign-out-alt w-5 h-5 mr-3"></i>
+                    Logout
+                </button>
             </div>
+        </aside>
 
-            <!-- Stat Card 4 -->
-            <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
-                <div class="flex items-center justify-between mb-4">
-                    <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">Open Tickets</h3>
-                    <div class="p-2 bg-red-50 dark:bg-red-900/20 rounded-lg">
-                        <i class="fas fa-ticket-alt text-red-600 dark:text-red-400"></i>
-                    </div>
-                </div>
-                <div class="flex items-baseline">
-                    <h2 class="text-2xl font-bold text-gray-800 dark:text-white" id="stat-tickets">-</h2>
-                    <span class="ml-2 text-sm text-green-500 font-medium">0%</span>
-                </div>
-            </div>
-        </div>
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Top Header -->
+            <header
+                class="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 h-16 flex items-center justify-between px-6">
+                <button class="md:hidden text-gray-500 hover:text-gray-700 focus:outline-none">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <!-- Main Chart -->
-            <div
-                class="lg:col-span-2 bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
-                <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-4">Revenue Overview</h3>
-                <div class="h-80">
-                    <canvas id="revenueChart"></canvas>
+                <div class="flex items-center gap-4">
+                    <button id="theme-toggle"
+                        class="p-2 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-white rounded-lg">
+                        <i class="fas fa-moon dark:hidden"></i>
+                        <i class="fas fa-sun hidden dark:block"></i>
+                    </button>
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
+                            <i class="fas fa-user text-gray-500 dark:text-gray-400"></i>
+                        </div>
+                        <span id="user-name" class="text-sm font-medium text-gray-700 dark:text-gray-200">User</span>
+                    </div>
                 </div>
-            </div>
+            </header>
 
-            <!-- Recent Activity -->
-            <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
-                <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-4">Recent Activity</h3>
-                <div class="space-y-4">
-                    <div class="flex items-start">
-                        <div
-                            class="flex-shrink-0 w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900 flex items-center justify-center text-blue-600 dark:text-blue-300 text-xs font-bold">
-                            JD
+            <!-- Page Content -->
+            <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-100 dark:bg-gray-900 p-6">
+                <h1 class="text-2xl font-bold mb-6">Dashboard Overview</h1>
+
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <!-- Stat Card 1 -->
+                    <div
+                        class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
+                        <div class="flex items-center justify-between mb-4">
+                            <div
+                                class="bg-blue-100 dark:bg-blue-900/30 p-3 rounded-lg text-blue-600 dark:text-blue-400">
+                                <i class="fas fa-users text-xl"></i>
+                            </div>
+                            <span class="text-sm font-medium text-green-500">+12%</span>
                         </div>
-                        <div class="ml-3">
-                            <p class="text-sm font-medium text-gray-800 dark:text-white">John Doe added a new deal</p>
-                            <p class="text-xs text-gray-500 dark:text-gray-400">2 hours ago</p>
-                        </div>
+                        <h3 class="text-gray-500 dark:text-gray-400 text-sm font-medium">Total Customers</h3>
+                        <p class="text-2xl font-bold text-gray-800 dark:text-white mt-1" id="stat-customers">-</p>
                     </div>
-                    <div class="flex items-start">
-                        <div
-                            class="flex-shrink-0 w-8 h-8 rounded-full bg-green-100 dark:bg-green-900 flex items-center justify-center text-green-600 dark:text-green-300 text-xs font-bold">
-                            AS
+
+                    <!-- Stat Card 2 -->
+                    <div
+                        class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
+                        <div class="flex items-center justify-between mb-4">
+                            <div
+                                class="bg-purple-100 dark:bg-purple-900/30 p-3 rounded-lg text-purple-600 dark:text-purple-400">
+                                <i class="fas fa-handshake text-xl"></i>
+                            </div>
+                            <span class="text-sm font-medium text-green-500">+5%</span>
                         </div>
-                        <div class="ml-3">
-                            <p class="text-sm font-medium text-gray-800 dark:text-white">Alice Smith closed a ticket</p>
-                            <p class="text-xs text-gray-500 dark:text-gray-400">4 hours ago</p>
-                        </div>
+                        <h3 class="text-gray-500 dark:text-gray-400 text-sm font-medium">Active Deals</h3>
+                        <p class="text-2xl font-bold text-gray-800 dark:text-white mt-1" id="stat-deals">-</p>
                     </div>
-                    <div class="flex items-start">
-                        <div
-                            class="flex-shrink-0 w-8 h-8 rounded-full bg-purple-100 dark:bg-purple-900 flex items-center justify-center text-purple-600 dark:text-purple-300 text-xs font-bold">
-                            MK
+
+                    <!-- Stat Card 3 -->
+                    <div
+                        class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
+                        <div class="flex items-center justify-between mb-4">
+                            <div
+                                class="bg-yellow-100 dark:bg-yellow-900/30 p-3 rounded-lg text-yellow-600 dark:text-yellow-400">
+                                <i class="fas fa-tasks text-xl"></i>
+                            </div>
+                            <span class="text-sm font-medium text-red-500">-2%</span>
                         </div>
-                        <div class="ml-3">
-                            <p class="text-sm font-medium text-gray-800 dark:text-white">Mike updated customer info</p>
-                            <p class="text-xs text-gray-500 dark:text-gray-400">Yesterday</p>
+                        <h3 class="text-gray-500 dark:text-gray-400 text-sm font-medium">Pending Tasks</h3>
+                        <p class="text-2xl font-bold text-gray-800 dark:text-white mt-1" id="stat-tasks">-</p>
+                    </div>
+
+                    <!-- Stat Card 4 -->
+                    <div
+                        class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="bg-red-100 dark:bg-red-900/30 p-3 rounded-lg text-red-600 dark:text-red-400">
+                                <i class="fas fa-ticket-alt text-xl"></i>
+                            </div>
+                            <span class="text-sm font-medium text-green-500">+8%</span>
                         </div>
+                        <h3 class="text-gray-500 dark:text-gray-400 text-sm font-medium">Open Tickets</h3>
+                        <p class="text-2xl font-bold text-gray-800 dark:text-white mt-1" id="stat-tickets">-</p>
                     </div>
                 </div>
-            </div>
+
+            </main>
         </div>
     </div>
 
